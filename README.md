@@ -4,8 +4,8 @@ Trabalho prático "Software archaeology" da disciplina CSI412 – Engenharia de 
 
 ## Integrantes
 
-- [Gabriel Guimarães Pawlowski]
-- [Carlos Eduardo Barçante Gomes]
+- Gabriel Guimarães Pawlowski.
+- Carlos Eduardo Barçante Gomes.
 
 ## Software analisado
 
