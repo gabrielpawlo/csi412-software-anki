@@ -36,13 +36,28 @@ O diagrama representa só o lado Python da biblioteca. O núcleo em Rust (`rslib
 
 ![Diagrama de pacotes](3%20-%20Diagrama%20de%20Pacotes.png)
 
-[Texto a ser preenchido.]
+O diagrama mostra a arquitetura em camadas do Anki, organizada por diretórios do repositório: frontend (`qt/` e `ts/`), API (`pylib/anki` e `pylib/rsbridge`), backend (`rslib/`) e contratos (`proto/anki/`).
+
+- **Interface Desktop (`./qt`):** É a parte Qt da interface, escrita com PyQt, em `qt/aqt/`.
+- **Web (`./ts`):** O código web fica dividido entre `qt/aqt/data/web/` e `ts/`, com a maior parte do código novo em `ts/`, copiada para o primeiro diretório na compilação.
+- **API Pública (`./pylib/anki`):** A biblioteca Python exporta os métodos de backend, é usada pela GUI e pode ser usada em programas de linha de comando sem GUI.
+- **Ponte Python-Rust (`./pylib/rsbridge`):** É um módulo Python privado dentro do `pylib/` que envolve o código Rust e o torna acessível em Python.
+- **Lógica de Negócios (`./rslib`):** A maior parte da lógica de backend está nessa biblioteca Rust, e as chamadas do `pylib/` são repassadas a ela.
+- **Definições de Mensagens (`./proto/anki`):** O Anki usa para definir os métodos de backend e o formato de armazenamento de alguns itens da coleção, com as definições em `proto/anki/`.
 
 ## 4. Diagrama de atividades
 
 ![Diagrama de atividades](4%20-%20Diagrama%20de%20Atividades.png)
 
-[Texto a ser preenchido.]
+O diagrama mostra o ciclo de revisão do Anki: o fluxo que vai da escolha de um baralho até o fim da sessão, com as etapas que se repetem a cada cartão.Ele cobre o lado Python/Qt (`qt/aqt/reviewer.py`) e o núcleo em Rust (`rslib/src/scheduler/`).
+
+- **Decisão "Existe cartão disponível?":** O scheduler executa get_queued_cards, que devolve zero ou mais cartões pendentes e os contadores restantes.
+- **Carregamento do cartão:** O `Reviewer` busca o próximo cartão no método `nextCard`. 
+- **Estado do cartão:** O `Reviewer` alterna entre `_showQuestion` e `_showAnswer`.
+- **Avaliação:** Os quatro botões correspondem a `answerCard(card, ease)` com `ease` restrito a 1, 2, 3 ou 4.
+- **Processamento do cartão:** `build_answer` monta o `CardAnswer` a partir do cartão, dos estados e da avaliação. `answer_card` atualiza o cartão para o estado escolhido e o remove da fila.
+- **Registro no revlog:** `apply_review_state` termina criando um `RevlogEntryPartial`, que alimenta o histórico de revisões.
+- **Loop:** nextCard é usado depois de cada resposta.
 
 ## 5. Diagrama de sequência
 
