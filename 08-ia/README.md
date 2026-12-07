@@ -28,12 +28,12 @@ O que foi aproveitado:
 O que foi descartado:
 - os métodos get(did) do DeckManager e save(notetype) do ModelManager, que não apareceram na referência da API
 - a seta "Usuário → AnkiWeb: estudar online" do contexto, por falta de fonte
-- um diagrama de atividades e uma primeira versão do diagrama de pacotes que a IA sugeriu e a gente não usou
+- um diagrama de atividades e uma primeira versão do diagrama de sequência que a IA sugeriu e a gente não usou
 
 Como foi verificado:
 - a página de arquitetura do Anki (docs-site/developers/architecture.mdx)
 - a referência da API do Anki (dev-docs.ankiweb.net), para classes e métodos
-- o arquivo qt/aqt/mediasrv.py, para a relação entre o ts, o aqt e o backend
+- o arquivo qt/aqt/mediasrv.py, para a relação entre o ts, o aqt(tela) e o backend
 - um da dupla conferiu os elementos que o outro desenhou
 
 # Correção ortográfica dos textos
